@@ -1,0 +1,11 @@
+one:
+  title: Concert
+  description: Live music event
+  event_date: 2026-12-10 19:00:00
+  location: Main Hall
+
+two:
+  title: Conference
+  description: Tech conference
+  event_date: 2026-12-15 09:00:00
+  location: Convention Center

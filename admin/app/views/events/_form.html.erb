@@ -1,0 +1,36 @@
+<%= form_with(model: event, class: "space-y-4") do |f| %>
+  <% if event.errors.any? %>
+    <div class="p-3 bg-red-50 text-red-700 rounded text-sm">
+      <ul class="list-disc pl-5">
+        <% event.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :title, class: "block text-sm font-medium mb-1" %>
+    <%= f.text_field :title, class: "w-full border rounded px-3 py-2" %>
+  </div>
+
+  <div>
+    <%= f.label :description, class: "block text-sm font-medium mb-1" %>
+    <%= f.text_area :description, rows: 3, class: "w-full border rounded px-3 py-2" %>
+  </div>
+
+  <div>
+    <%= f.label :event_date, class: "block text-sm font-medium mb-1" %>
+    <%= f.datetime_local_field :event_date, class: "w-full border rounded px-3 py-2" %>
+  </div>
+
+  <div>
+    <%= f.label :location, class: "block text-sm font-medium mb-1" %>
+    <%= f.text_field :location, class: "w-full border rounded px-3 py-2" %>
+  </div>
+
+  <div class="flex gap-3 pt-2">
+    <%= f.submit class: "px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700 cursor-pointer" %>
+    <%= link_to "Cancel", events_path, class: "px-4 py-2 border rounded hover:bg-gray-50" %>
+  </div>
+<% end %>

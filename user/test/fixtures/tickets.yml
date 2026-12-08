@@ -1,0 +1,13 @@
+one:
+  event: one
+  name: General Admission
+  description: Standard entry ticket
+  price: 9.99
+  stock: 100
+
+two:
+  event: two
+  name: VIP
+  description: Front row access
+  price: 19.99
+  stock: 50

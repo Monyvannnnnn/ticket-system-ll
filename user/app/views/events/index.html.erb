@@ -1,0 +1,19 @@
+<div class="max-w-4xl mx-auto p-6">
+  <h1 class="text-2xl font-bold mb-6">Upcoming Events</h1>
+
+  <% if @events.any? %>
+    <div class="grid gap-4">
+      <% @events.each do |event| %>
+        <div class="p-5 border rounded-lg flex justify-between items-center">
+          <div>
+            <h2 class="text-lg font-semibold"><%= event.title %></h2>
+            <p class="text-sm text-gray-500"><%= event.location %> • <%= event.event_date&.strftime("%b %d, %Y %I:%M %p") %></p>
+          </div>
+          <%= link_to "View Tickets", event_path(event), class: "px-4 py-2 bg-indigo-600 text-white text-sm rounded hover:bg-indigo-700" %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="text-gray-500">No events available right now.</p>
+  <% end %>
+</div>
